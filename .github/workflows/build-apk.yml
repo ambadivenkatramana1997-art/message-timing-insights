@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'source-project.zip'
+      - 'message-timing-insights (1).zip'
       - '.github/workflows/build-apk.yml'
     branches: [main]
 permissions:
@@ -15,11 +15,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Extract project source
         run: |
-          test -f source-project.zip || { echo "Upload source-project.zip to the repository root first."; exit 1; }
+          test -f message-timing-insights (1).zip || { echo "Upload message-timing-insights (1).zip to the repository root first."; exit 1; }
           mkdir -p /tmp/message-timing-insights
-          unzip -q source-project.zip -d /tmp/message-timing-insights
+          unzip -q message-timing-insights (1).zip -d /tmp/message-timing-insights
           cp -a /tmp/message-timing-insights/message-timing-insights/. .
-          rm -f source-project.zip
+          rm -f message-timing-insights (1).zip
       - uses: actions/setup-node@v4
         with:
           node-version: 20
