@@ -15,11 +15,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Extract project source
         run: |
-          test -f message-timing-insights (1).zip || { echo "Upload message-timing-insights (1).zip to the repository root first."; exit 1; }
+          archive='message-timing-insights (1).zip'
+          test -f "$archive" || { echo "Upload $archive to the repository root first."; exit 1; }
           mkdir -p /tmp/message-timing-insights
-          unzip -q message-timing-insights (1).zip -d /tmp/message-timing-insights
+          unzip -q "$archive" -d /tmp/message-timing-insights
           cp -a /tmp/message-timing-insights/message-timing-insights/. .
-          rm -f message-timing-insights (1).zip
+          rm -f "$archive"
       - uses: actions/setup-node@v4
         with:
           node-version: 20
